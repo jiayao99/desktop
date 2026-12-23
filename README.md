@@ -21,7 +21,7 @@ With Chrome installed, run `npm run test:browser` after building. Playwright sta
 - `src/Apps.tsx` contains the profile and utility windows. `src/content.ts` holds shared links and fictional filenames. The résumé icon opens a contact notice. No résumé is served.
 - `src/Paint.tsx` loads on demand. It draws on a 160 × 96 canvas with a bounded undo history. Save PNG downloads the drawing locally. Closing Paint discards its unsaved state.
 - `src/WangWang.tsx` cycles through an AI-generated sprite sheet of 旺旺. `src/pet.css` animates individual parts. Start can hide her for the session.
-- `src/Wallpaper.tsx` switches between original AI-generated Yosemite scenes at 7 am and 6 pm local time. Use Start to override the lighting. The portrait is also AI-generated. The GitHub and LinkedIn icons come from [Font Awesome Free 6](https://fontawesome.com/license/free), licensed under CC BY 4.0.
+- `src/Wallpaper.tsx` switches between day and night palettes for the vector wallpaper at 7 am and 6 pm local time. Use Start to override the lighting. The portrait is AI-generated. The GitHub and LinkedIn icons come from [Font Awesome Free 6](https://fontawesome.com/license/free), licensed under CC BY 4.0.
 
 ## Deployment
 

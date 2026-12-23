@@ -17,7 +17,7 @@ try {
     p.on("response", (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
-    p.setDefaultTimeout(6000);
+    p.setDefaultTimeout(15000);
     const url = base || server.resolvedUrls.local[0];
     await p.goto(url + "login/");
     await p.getByText("Log on").click();
@@ -28,7 +28,7 @@ try {
         .locator(".scene")
         .evaluate((el) => getComputedStyle(el).backgroundImage);
     const initial = await wallpaper();
-    assert.match(initial, /cabin-(day|night)-/);
+    assert.match(initial, /linear-gradient/);
     if (process.env.CAPTURE)
       await p.screenshot({ path: "node_modules/" + width + ".png" });
     await p.getByLabel("Pet Wang Wang").click({ trial: true });

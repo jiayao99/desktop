@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk" x2=".3" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#96ffff" stop-opacity=".12"/>
+      <stop offset=".7" stop-color="#d3fffa" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="arc">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#b9fffd"/>
+      <stop offset=".72" stop-color="#fcffcc"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="32"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="sweep" d="M-120 780 C430 270 849 870 1680 32"/>
+    <path id="rise" d="M175 1100 Q600 660 867 518 T1660 230"/>
+  </defs>
+  <g fill="none" stroke="url(#arc)">
+    <g filter="url(#soft)">
+      <use href="#sweep" stroke-width="78" opacity=".52"/>
+      <use href="#rise" stroke-width="45" opacity=".45"/>
+      <path stroke-width="90" opacity=".32" d="M-50 395 Q710 835 1650 65"/>
+      <path stroke-width="32" opacity=".6" d="M-110 840 Q740 230 1700 688"/>
+    </g>
+    <g filter="url(#glow)" opacity=".6">
+      <use href="#sweep" stroke-width="9"/>
+      <use href="#rise" stroke-width="4"/>
+    </g>
+    <use href="#sweep" stroke-width="2"/>
+    <use href="#rise" stroke-width="1.5"/>
+    <path d="M-110 840 Q740 230 1700 688 M20 808 C453 230 1150 917 1690 18 M150 550 Q1050 820 1700 -120" opacity=".44"/>
+  </g>
+  <g fill="url(#silk)">
+    <path d="M-120 780 C430 270 849 870 1680 32 Q1220 655 657 566 T-120 780" opacity=".6"/>
+    <path d="M175 1100 Q600 660 867 518 T1660 230 Q805 335 175 1100" opacity=".86"/>
+    <path d="M-50 370 Q710 835 1650 65 Q826 922 -50 370" opacity=".42"/>
+  </g>
+</svg>

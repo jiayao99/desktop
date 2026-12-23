@@ -207,9 +207,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 700px) {
-  .desktop .scene {
-    background-position: 35% center;
-  }
   .desktop .messenger {
     right: 50%;
     transform: translateX(50%);

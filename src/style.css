@@ -213,38 +213,19 @@ aside > *:hover {
 .scene {
   position: absolute;
   inset: 0;
-  background: #235486 url(./cabin-day.png) 50% center/cover;
   pointer-events: none;
+  background:
+    url(./aurora.svg) center / 100% 100%,
+    radial-gradient(ellipse 49% 52% at 74% 44%, #ccf66d, transparent 68%),
+    radial-gradient(ellipse 65% 50% at 43% 58%, #47ece1, transparent 74%),
+    linear-gradient(145deg, #08346c, #0088bd 35%, #009f84 66%, #064981);
 }
 .scene.night {
-  background-image: url(./cabin-night.png);
-}
-.scene i {
-  position: absolute;
-  background: #ffeb80;
-  width: 3px;
-  height: 3px;
-  box-shadow: 0 0 6px #fc0;
-  animation: shine 5s infinite;
-}
-.night i {
-  background: white;
-  box-shadow: 0 0 7px 2px #bbeaff;
-}
-@keyframes shine {
-  0%,
-  70%,
-  100% {
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene i {
-    display: none;
-  }
+  background:
+    url(./aurora.svg) center / 100% 100%,
+    radial-gradient(ellipse 48% 38% at 71% 44%, #31c89b, transparent 72%),
+    radial-gradient(ellipse 56% 44% at 39% 55%, #009bcc, transparent 75%),
+    linear-gradient(145deg, #061535, #06477a 45%, #063267 67%, #100f3d);
 }
 nav {
   gap: 3px;
