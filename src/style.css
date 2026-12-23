@@ -3,7 +3,8 @@
 }
 body {
   font:
-    15px "Segoe UI",
+    14px Tahoma,
+    "Segoe UI",
     Arial,
     sans-serif;
   color: #183659;
@@ -15,13 +16,7 @@ body {
   background: #438cd4;
   --bar: 52px;
 }
-canvas {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  object-fit: cover;
-}
+
 button,
 a {
   font: inherit;
@@ -66,7 +61,7 @@ nav > * {
   flex-direction: column;
   justify-content: center;
   width: 116px;
-  min-height: 94px;
+  min-height: clamp(65px, 11vh, 91px);
   color: white;
   text-shadow:
     0 1px 2px #002450,
@@ -76,8 +71,8 @@ nav > * {
   font-size: 14px;
 }
 nav svg {
-  width: 50px;
-  height: 50px;
+  width: clamp(35px, 6vh, 46px);
+  height: clamp(35px, 6vh, 46px);
   filter: drop-shadow(0 3px 2px #12395f66);
 }
 nav > *:hover,
@@ -89,8 +84,8 @@ main {
   position: absolute;
   inset: 10px 10px calc(var(--bar) + 10px);
   pointer-events: none;
-  --w: min(560px, 100% - 252px);
-  --h: min(396px, 100%);
+  --w: min(454px, 100% - 252px);
+  --h: min(392px, 100%);
 }
 section {
   pointer-events: auto;
@@ -147,67 +142,6 @@ button:hover,
   border: 1px solid #678eb3;
   border-radius: 5px;
   overflow: auto;
-  display: flex;
-}
-.inside {
-  margin: auto;
-  text-align: center;
-  padding: 20px;
-  width: 100%;
-}
-.inside > svg {
-  width: 58px;
-  height: 58px;
-}
-.inside > .mascot {
-  width: 164px;
-  height: auto;
-}
-h1,
-h2 {
-  font-size: clamp(30px, 3.2vw, 42px);
-  letter-spacing: -1.5px;
-  margin: 8px 0;
-}
-h1 span,
-.pane a {
-  color: #1167c3;
-}
-h2 {
-  font-size: 29px;
-}
-p {
-  margin: 6px auto;
-  line-height: 1.55;
-  max-width: 410px;
-  color: #435d78;
-  font-size: 17px;
-}
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 27px;
-}
-.action {
-  display: inline-flex;
-  padding: 10px 18px;
-  border: 1px solid #7496b9;
-  background: linear-gradient(white, #ebf7ff 48%, #d3eafe 52%, #f2fbff);
-  font-weight: 600;
-  box-shadow:
-    inset 0 0 0 1px white,
-    0 2px 3px #20589120;
-}
-.actions button:first-child {
-  background: linear-gradient(#70beff, #388bed 48%, #1366cf 52%, #338cf5);
-  border-color: #165aae;
-  color: white;
-  box-shadow: inset 0 0 0 1px #ffffff5e;
-}
-article {
-  margin: 16px auto;
-  font-size: 18px;
 }
 footer {
   position: absolute;
@@ -275,7 +209,233 @@ aside > * {
 aside > *:hover {
   background: #cbeaff;
 }
-@media (max-width: 860px) {
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background: #235486 url(/day.png) 73% center/cover;
+  pointer-events: none;
+}
+.scene.night {
+  background-image: url(/dome.png);
+}
+.scene i {
+  position: absolute;
+  background: #ffeb80;
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 6px #fc0;
+  animation: shine 5s infinite;
+}
+.night i {
+  background: white;
+  box-shadow: 0 0 7px 2px #bbeaff;
+}
+@keyframes shine {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene i {
+    display: none;
+  }
+}
+nav {
+  gap: 3px;
+}
+nav > * {
+  font:
+    13px Tahoma,
+    sans-serif;
+  text-shadow:
+    0 1px 2px black,
+    0 1px 4px black,
+    0 0 3px black;
+}
+.moving {
+  will-change: transform;
+  backdrop-filter: none;
+}
+section[aria-label="Resume.pdf"] {
+  --h: min(248px, 100%);
+}
+section[aria-label="My Journal"] {
+  --h: min(535px, 100%);
+}
+.pane {
+  color: #192e46;
+  background: #f6faff;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 18px;
+  background: linear-gradient(155deg, #fff, #dbedff 60%, #bae3ff);
+  border-bottom: 1px solid #99bada;
+}
+.avatar {
+  width: 126px;
+  border-radius: 6px;
+  padding: 3px;
+  border: 1px solid #719ab8;
+  background: white;
+  box-shadow: 0 2px 5px #22477544;
+  image-rendering: pixelated;
+}
+h1 {
+  margin: 0 0 6px;
+  font:
+    600 29px "Segoe UI",
+    sans-serif;
+  color: #143b65;
+}
+.presence {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.presence i {
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(at 35% 20%, white, #80d333 42%, #278100);
+  border: 1px solid green;
+  border-radius: 50%;
+}
+.tabs {
+  display: flex;
+  padding: 8px 12px 0;
+  border-bottom: 1px solid #94aec8;
+  background: #e4eff8;
+}
+.tabs button,
+.actions > * {
+  border: 1px solid #8ba6c1;
+  background: linear-gradient(white, #ecf4fb 47%, #d5e4f3 51%, #f5faff);
+  padding: 6px 13px;
+  border-radius: 4px;
+  color: #183659;
+  font-size: 13px;
+}
+.tabs button {
+  margin-bottom: -1px;
+  border-radius: 4px 4px 0 0;
+}
+.tabs button[aria-pressed="true"] {
+  border-top: 2px solid #efae38;
+  background: white;
+  border-bottom-color: white;
+}
+.bio {
+  background: white;
+  padding: 13px 18px;
+  line-height: 1.5;
+  min-height: 88px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid #d3e2ef;
+}
+.actions > * {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.actions > *:hover,
+.tabs button:hover {
+  border-color: #1783dc;
+}
+article {
+  padding: 16px 21px;
+  line-height: 1.5;
+  background: linear-gradient(white, #eef6ff);
+}
+article a {
+  color: #065bb1;
+}
+h2 {
+  font:
+    600 20px "Segoe UI",
+    sans-serif;
+  margin: 0;
+  color: #124e8d;
+}
+.journal > div {
+  padding: 0 0 4px 15px;
+  border-left: 2px solid #8cbeec;
+  position: relative;
+}
+.journal > div:before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  border: 2px solid white;
+  width: 7px;
+  height: 7px;
+  background: #2684c9;
+  border-radius: 50%;
+}
+.journal small {
+  color: #225794;
+  margin-right: 9px;
+}
+.journal p {
+  margin: 4px 0 9px;
+}
+.file,
+.listhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.listhead {
+  background: linear-gradient(white, #d5e6f5);
+  border: 1px solid #bed2e6;
+}
+.file:hover {
+  background: #dcefff;
+}
+aside,
+footer {
+  z-index: 10;
+}
+aside {
+  height: max-content;
+  max-height: calc(100% - var(--bar));
+  overflow: auto;
+  z-index: 11;
+}
+footer {
+  background: linear-gradient(
+    #345578ec,
+    #223d5aca 48%,
+    #071932ea 50%,
+    #1c4365ef
+  );
+  backdrop-filter: blur(10px);
+  padding-right: 2px;
+}
+.peek {
+  padding: 0;
+  width: 15px;
+}
+@media (max-width: 970px) {
   .task span {
     display: none;
   }
@@ -286,26 +446,23 @@ aside > *:hover {
 @media (max-width: 700px) {
   nav {
     inset: 4px 2px auto;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 0;
   }
   nav > * {
-    width: 20%;
+    width: 100%;
     font-size: 12px;
-    min-height: 86px;
-    justify-content: start;
-    padding: 6px 2px;
-    text-align: center;
-    gap: 4px;
+    min-height: 65px;
+    gap: 3px;
   }
   nav svg {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
   main {
-    inset: 93px 7px calc(var(--bar) + 7px);
+    inset: 140px 6px calc(var(--bar) + 5px);
     --w: 100%;
-    --h: min(410px, 100%);
   }
   header {
     cursor: default;
@@ -316,24 +473,29 @@ aside > *:hover {
   section {
     top: calc((100% - var(--h)) / 2) !important;
   }
-  .inside {
-    padding: 14px 8px;
+  .identity {
+    gap: 12px;
+    padding: 15px 10px;
   }
-  .actions {
-    gap: 6px;
-    flex-wrap: wrap;
+  .avatar {
+    width: 32%;
   }
-  .action {
-    padding: 10px 7px;
-    font-size: 13px;
+  h1 {
+    font-size: 23px;
+  }
+  .tabs button {
+    padding: 8px 10px;
+  }
+  .bio {
+    padding: 10px;
   }
   footer {
-    gap: 3px;
-    padding: 6px;
+    gap: 2px;
+    padding: 6px 3px;
   }
   .task,
   .start {
-    padding: 0 6px;
+    padding: 0 4px;
   }
   .start b {
     display: none;
@@ -342,25 +504,21 @@ aside > *:hover {
     font-size: 11px;
   }
 }
-@media (max-height: 480px) {
+@media (max-height: 500px) {
   nav {
     top: 0;
   }
   nav > * {
-    min-height: 64px;
+    min-height: 52px;
   }
   nav svg {
-    width: 30px;
-    height: 30px;
+    width: 27px;
+    height: 27px;
   }
-  .inside > .mascot {
-    display: none;
+  .identity {
+    padding: 6px;
   }
-  .actions {
-    margin-top: 8px;
-  }
-  aside {
-    max-height: 75%;
-    overflow: auto;
+  .avatar {
+    width: 78px;
   }
 }

@@ -1,4 +1,5 @@
-export type App = "Welcome" | "My Experience" | "My Projects" | "About Me";
+export type App =
+  "My Profile" | "My Journal" | "About This PC" | "Resume.pdf" | "Recycle Bin";
 export type WindowState = { app: App; hidden: boolean; x: number; y: number };
 export type Action =
   | { app: App; type: "show" | "close" | "minimize" }
