@@ -3,7 +3,7 @@ export const links = {
   LinkedIn: "https://www.linkedin.com/in/jiayaoli99/",
 };
 export const experience =
-  "My full-stack engineering work at eBay focused on advertising tools for sellers.";
+  "I helped build the eBay Ads dashboard that sellers use to manage campaigns. My work spanned TypeScript interfaces, Node.js APIs and automated tests.";
 export const projects = [
   {
     title: "Portfolio Desktop",

@@ -29,7 +29,7 @@ export function Apps({ app, show }: { app: App; show: (a: App) => void }) {
           <Icon name={app} />
           <h2>My Experience</h2>
           <article>
-            <strong>eBay</strong>
+            <strong>Full-Stack Software Engineer · eBay Ads</strong>
             <p>{experience}</p>
           </article>
           {action("My Projects")}
@@ -60,8 +60,8 @@ export function Apps({ app, show }: { app: App; show: (a: App) => void }) {
           <Icon name={app} />
           <h2>About Jiayao</h2>
           <p>
-            {experience} I built this desktop as a nod to Windows Vista and
-            early QQ.
+            I am a full-stack software engineer with experience at eBay. I built
+            this desktop as a nod to Windows Vista and early QQ.
           </p>
           <div className="actions">
             {Object.entries(links).map(
