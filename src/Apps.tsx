@@ -1,95 +1,93 @@
-import { useState } from "react";
+import { lazy, Suspense } from "react";
 import { Icon } from "./Icon";
 import type { App } from "./manager";
-import { journal, links, email, deleted } from "./content";
-export function Apps({
-  app,
-  show,
-  close,
-}: {
-  app: App;
-  show: (a: App) => void;
-  close: () => void;
-}) {
-  const [tab, set] = useState(0);
+import { repository, links, email, deleted } from "./content";
+const Paint = lazy(() => import("./Paint"));
+export function Contact({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="identity">
+      <img className="avatar" alt="" src="./portrait.png" />
+      <div>
+        <h1>Jiayao Li</h1>Software Engineer · eBay
+        {!compact && <div className="presence">San Francisco Bay Area</div>}
+      </div>
+    </div>
+  );
+}
+export function Apps({ app, close }: { app: App; close: () => void }) {
   switch (app) {
     case "My Profile":
       return (
         <>
-          <div className="identity">
-            <img
-              className="avatar"
-              alt="Jiayao by the campfire"
-              src="./portrait.png"
-            />
-            <div>
-              <h1>Jiayao Li</h1>
-              <div className="role">Full-stack Software Engineer</div>
-              <div className="presence">
-                <i /> eBay Ads
-              </div>
-            </div>
-          </div>
-          <div className="tabs">
-            {["Personal", "Favorites", "Toolbox"].map((label, i) => (
-              <button
-                key={label}
-                aria-pressed={i === tab}
-                onClick={() => set(i)}
-              >
+          <Contact />
+          <div className="actions">
+            <a href={"mailto:" + email}>Email</a>
+            {Object.entries(links).map(([label, url]) => (
+              <a key={label} target="_blank" rel="noreferrer" href={url}>
+                <Icon name={label} />
                 {label}
-              </button>
+              </a>
             ))}
           </div>
-          <div className="bio">
-            {
-              [
-                "At seven, I wanted to know what every button on the computer did. These days I get to decide what some of them do.",
-                "Places I keep coming back to in my head: Shanghai, Boulder, Yosemite, Highway 1 and San Francisco. Favorite game: Stardew Valley.",
-                "TypeScript and React for interfaces, Node.js and Java for services, Python for the things I’d rather do just once.",
-              ][tab]
-            }
-          </div>
-          <div className="actions">
-            <button onClick={() => show("My Journal")}>
-              <Icon name="My Journal" />
-              My Journal
-            </button>
-            <a href={"mailto:" + email}>✉ Email me</a>
-          </div>
+          <article className="profile">
+            <h2>Experience</h2>
+            <p>
+              <small>2024 – Present</small>
+              <b>eBay Ads</b>
+              <br />
+              Software Engineer
+              <br />I build tools for sellers to manage advertising campaigns,
+              from TypeScript interfaces to Node.js APIs.
+            </p>
+            <p>
+              <small>2021 – 2022</small>
+              <b>NIO</b>
+              <br />
+              Software Engineer Intern · Test automation
+            </p>
+            <p>
+              <small>2020 – 2021</small>
+              <b>Resurface Labs</b>
+              <br />
+              Full Stack Developer Intern · API visualization
+            </p>
+            <h2>Education</h2>
+            <p>
+              <small>2023</small>
+              <b>San José State University</b>
+              <br />
+              M.S. Artificial Intelligence
+            </p>
+            <p>
+              <small>2021</small>
+              <b>University of Colorado Boulder</b>
+              <br />
+              B.S. Computer Science
+            </p>
+          </article>
         </>
       );
-    case "My Journal":
+    case "Paint":
       return (
-        <article className="journal">
-          {journal.map(([year, title, copy]) => (
-            <div key={title}>
-              <small>{year}</small>
-              <strong>{title}</strong>
-              <p>{copy}</p>
-            </div>
-          ))}
-        </article>
+        <Suspense fallback="Opening…">
+          <Paint />
+        </Suspense>
       );
     case "About This PC":
       return (
         <article>
           <h2>For my seven-year-old self</h2>
           <p>
-            This website is the project. I wanted to build a computer I would
-            have loved exploring as a kid.
+            Our family computer sat in the living room. I’d open Internet
+            Explorer with no particular destination in mind. Sometimes I’d end
+            up playing Ballance. Sometimes I’d just poke around the menus.
           </p>
           <p>
-            I grew up poking around menus, changing settings and playing games.
-            Somewhere along the way, wanting to know how those things worked
-            turned into a career building software.
+            Somewhere along the way I became a software engineer. I built this
+            desktop to bring back a little of that feeling, down to the glass
+            windows and the messenger popping up in the corner.
           </p>
-          <p>
-            I borrowed the glass and glossy buttons from the early Vista days,
-            the profile from old instant messengers and the campsite from my
-            love of Yosemite and pixel art.
-          </p>
-          <a href={links.GitHub + "/desktop"} target="_blank" rel="noreferrer">
+          <a href={repository} target="_blank" rel="noreferrer">
             View this desktop’s source code ↗
           </a>
         </article>
@@ -97,10 +95,10 @@ export function Apps({
     case "Resume.pdf":
       return (
         <article>
-          <h2>⚠ File too final to open</h2>
+          <h2>⚠ Access Denied</h2>
           <p>
-            There are several final versions in the Recycle Bin. For the current
-            copy, please email Jiayao.
+            You do not have permission to open this file. Please contact the
+            owner for a copy.
           </p>
           <a href={"mailto:" + email + "?subject=Resume%20request"}>{email}</a>
           <div className="actions">
@@ -118,9 +116,7 @@ export function Apps({
               {file}
             </div>
           ))}
-          <div className="listhead">
-            {deleted.length} items · 4 final drafts
-          </div>
+          <div className="listhead">{deleted.length} items</div>
         </>
       );
   }

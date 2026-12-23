@@ -5,11 +5,11 @@ test("focus, minimize, restore and close preserve other windows", () => {
   let state = [];
   const act = (app, type) => (state = manage(state, { app, type }));
   act("My Profile", "show");
-  act("My Journal", "show");
+  act("Paint", "show");
   act("My Profile", "show");
   assert.deepEqual(
     state.map((w) => w.app),
-    ["My Journal", "My Profile"],
+    ["Paint", "My Profile"],
   );
   act("My Profile", "minimize");
   assert.equal(state.at(-1).hidden, true);
@@ -18,7 +18,7 @@ test("focus, minimize, restore and close preserve other windows", () => {
   act("My Profile", "close");
   assert.deepEqual(
     state.map((w) => w.app),
-    ["My Journal"],
+    ["Paint"],
   );
 });
 

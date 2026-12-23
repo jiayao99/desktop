@@ -1,28 +1,36 @@
-# Jiayao Li’s portfolio desktop
+# Jiayao’s desktop
 
-[Open the website](https://jiayao99.github.io/desktop/)
+[Borrow my computer](https://jiayao99.github.io/desktop/) · [Start at the logon screen](https://jiayao99.github.io/desktop/login/)
 
-Open the desktop directly or try the [optional logon screen](https://jiayao99.github.io/desktop/login/). It is a static link and never asks for credentials. Right-click the wallpaper or use Start to change the lighting. The default follows local time, with daylight from 7 am to 6 pm. Click or tap a shortcut to launch an app. Use the title bar to drag windows on a desktop, the taskbar to switch or restore them, and Start to reopen My Profile. On phones, shortcuts sit above the active window.
+Our family computer sat in the living room. I could spend an afternoon opening Internet Explorer, playing Ballance and poking around menus just to see what happened. Somewhere along the way, I became a software engineer.
 
-## Local development
+I built this for my seven-year-old self.
 
-Use Node.js 24 and npm. Run `npm ci` to install the locked dependencies, then `npm run dev` to start Vite. Run `npm test` for window state tests and `npm run build` for type checking and a production build. Serve the build locally with `npm run preview`.
+## Look around
+
+My Profile has my work history, education and contact links. Start opens the application menu. Click the envelope to bring Messenger back. Try drawing in Paint, petting 旺旺 or right-clicking the desktop. If you arrived here by shutting down the computer, welcome back to reality.
+
+## Run locally
+
+Use Node.js 24. Run `npm ci` followed by `npm run dev`. Run `npm test` for the window manager tests and `npm run build` for TypeScript checks and a production build. Serve that build with `npm run preview`.
+
+With Chrome installed, run `npm run test:browser` after building. Playwright starts a preview server and checks four viewport sizes. To verify a deployment, run `npm run test:browser -- https://jiayao99.github.io/desktop/`. The shutdown test requires access to GitHub.
 
 ## Architecture
 
-- `src/main.tsx` renders the React desktop, shortcuts, window frames, Start menu and taskbar.
-- `src/manager.ts` manages the window stack, visibility and drag positions. The last visible window has focus.
-- `src/Apps.tsx` renders the app views. Edit `src/content.ts` for public links, journal entries and fictional deleted filenames.
-- `src/Wallpaper.tsx` selects between two original AI-generated Yosemite illustrations and adds subtle motion. `src/Icon.tsx` contains the artwork and `src/style.css` handles the glass theme and mobile layout.
-- GitHub and LinkedIn icons come from [Font Awesome Free 6](https://fontawesome.com/license/free), licensed under CC BY 4.0.
+- `src/main.tsx` connects the desktop, shortcuts, menus and taskbar. `src/manager.ts` manages the window stack. Dragging updates the window transform directly and commits the final coordinates on release.
+- `src/ShellExtras.tsx` handles Messenger and power controls. The optional login is a static link with no authentication. Sleep, restart and shutdown affect only this browser tab.
+- `src/Apps.tsx` contains the profile and utility windows. `src/content.ts` holds shared links and fictional filenames. The résumé icon opens a contact notice. No résumé is served.
+- `src/Paint.tsx` loads on demand. It draws on a 160 × 96 canvas with a bounded undo history. Save PNG downloads the drawing locally. Closing Paint discards its unsaved state.
+- `src/WangWang.tsx` draws 旺旺 with SVG and cycles through poses. `src/pet.css` animates individual parts. Start can hide her for the session.
+- `src/Wallpaper.tsx` switches between original AI-generated Yosemite scenes at 7 am and 6 pm local time. Use Start to override the lighting. The portrait is also AI-generated. The GitHub and LinkedIn icons come from [Font Awesome Free 6](https://fontawesome.com/license/free), licensed under CC BY 4.0.
 
 ## Deployment
 
-Pages uses GitHub Actions as its publishing source. A push to main or a manual run of [Deploy portfolio](../../actions/workflows/pages.yml) installs dependencies, runs tests, builds and publishes only `dist/`. Relative asset paths support the /desktop/ project URL. No custom domain, server, database or personal access token is required. Check the workflow result and load the public URL in a fresh browser after deployment.
+GitHub Pages uses [GitHub Actions](.github/workflows/pages.yml). Push to main or trigger the workflow manually to install locked dependencies, run unit tests, build and deploy only `dist/`. Browser tests run separately. Relative asset paths support the /desktop/ project URL.
 
-Keep personal documents, private contact details and credentials out of the repository. Only include verified public highlights.
+The site has no backend, analytics or accounts. Keep private photos, documents and credentials out of the repository.
 
-## Future phases
+## Later
 
-Phase two is reserved for an original playable 2D pixel-art game. The current release contains no game or game engine.
-
+A music player, illustrated travel album and local file storage are possible additions. The playable pixel-art game belongs to a separate phase.

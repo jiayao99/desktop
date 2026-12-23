@@ -1,5 +1,21 @@
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 export function Icon({ name }: { name: string }) {
+  if (name === "Paint")
+    return (
+      <svg aria-hidden viewBox="0 0 48 48">
+        <path
+          fill="#ffdc89"
+          stroke="#593327"
+          strokeWidth="2"
+          d="M22 4C-4 6 -7 43 22 45C36 45 19 31 32 31C54 31 46 2 22 4Z"
+        />
+        <circle cx="10" cy="25" r="4" fill="#c53136" />
+        <circle cx="15" cy="14" r="4" fill="#2586ed" />
+        <circle cx="27" cy="11" r="4" fill="#2c9a36" />
+        <path fill="#b95b23" stroke="#411" d="M20 32L44 3L47 5L24 36Z" />
+        <path fill="#314268" d="M23 30Q16 28 12 40Q30 39 23 30" />
+      </svg>
+    );
   if (name === "GitHub" || name === "LinkedIn") {
     const [w, h, , , path] = (name === "GitHub" ? faGithub : faLinkedin).icon;
     return (

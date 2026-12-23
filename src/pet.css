@@ -1,0 +1,91 @@
+.pet {
+  position: absolute;
+  width: 106px;
+  bottom: calc(var(--bar) + 3vh);
+  left: 53%;
+  transition: left 3s linear;
+  filter: drop-shadow(0 2px 2px #24193477);
+}
+.pet.away {
+  left: 35%;
+}
+.pet svg {
+  width: 100%;
+  height: auto;
+}
+.tail,
+.paw,
+.face {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+.tail {
+  animation: wag 0.65s steps(3) infinite alternate;
+}
+.happy .tail {
+  animation-duration: 0.13s;
+}
+.nap .tail {
+  animation: none;
+}
+.nap .face {
+  animation: breath 2s steps(2) infinite alternate;
+}
+.walk .paw {
+  animation: step 0.28s steps(2) infinite alternate;
+}
+.walk .other {
+  animation-delay: -0.28s;
+}
+.happy .face,
+.walk .face {
+  animation: hop 0.28s steps(2) infinite alternate;
+}
+@keyframes hop {
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes wag {
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes breath {
+  to {
+    transform: translateY(-1px);
+  }
+}
+@keyframes step {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 700px) {
+  .pet {
+    width: 80px;
+    bottom: calc(var(--bar) + 200px);
+    left: 52%;
+  }
+  .pet.away {
+    left: 18%;
+  }
+}
+@media (max-height: 570px) {
+  .pet {
+    left: 25%;
+    bottom: calc(var(--bar) + 8px);
+    width: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet {
+    transition: none;
+  }
+  .pet.away {
+    left: 53%;
+  }
+  .pet * {
+    animation: none !important;
+  }
+}

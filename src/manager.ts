@@ -1,5 +1,5 @@
 export type App =
-  "My Profile" | "My Journal" | "About This PC" | "Resume.pdf" | "Recycle Bin";
+  "My Profile" | "Paint" | "About This PC" | "Resume.pdf" | "Recycle Bin";
 export type WindowState = { app: App; hidden: boolean; x: number; y: number };
 export type Action =
   | { app: App; type: "show" | "close" | "minimize" }

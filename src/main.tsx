@@ -1,3 +1,6 @@
+import { WangWang } from "./WangWang";
+import { Messenger, Power } from "./ShellExtras";
+import { useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import { useEffect, useReducer, useState, type PointerEvent } from "react";
 import { manage, type App, type Action } from "./manager";
@@ -6,12 +9,14 @@ import { Apps } from "./Apps";
 import { Icon } from "./Icon";
 import { Wallpaper } from "./Wallpaper";
 import "./style.css";
+import "./shell.css";
 const shortcuts = [
   "My Profile",
-  "My Journal",
+
   "Resume.pdf",
   "GitHub",
   "LinkedIn",
+  "Paint",
   "About This PC",
   "Recycle Bin",
 ] as const;
@@ -55,11 +60,17 @@ function drag(
   };
 }
 function Desktop() {
-  const [stack, send] = useReducer(manage, [
-    { app: "My Profile", hidden: false, x: 0, y: 0 },
-  ]);
+  const [stack, send] = useReducer(manage, []);
+  const [message, notify] = useState(true);
+  const [pet, toggle] = useState(true);
+  const [power, turnOff] = useState(false);
+  const dismiss = useCallback(() => notify(false), []);
+  const cancel = useCallback(() => turnOff(false), []);
   const active = stack.filter((w) => !w.hidden).at(-1)?.app;
-  const show = (app: App) => send({ app, type: "show" });
+  const show = (app: App) => {
+    dismiss();
+    send({ app, type: "show" });
+  };
   const [menu, setMenu] = useState<
     null | "start" | { left: number; top: number }
   >(null);
@@ -73,13 +84,21 @@ function Desktop() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (power) return;
         if (menu) setMenu(null);
+        else if (message) dismiss();
         else if (active) send({ app: active, type: "close" });
       }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [menu, active]);
+  }, [menu, active, message, power, dismiss]);
+  useEffect(() => {
+    if (active)
+      document
+        .querySelector<HTMLElement>("section.active")
+        ?.focus({ preventScroll: true });
+  }, [active]);
   function shortcut(name: (typeof shortcuts)[number]) {
     const label = (
       <>
@@ -107,15 +126,21 @@ function Desktop() {
       className="desktop"
       onClick={() => setMenu(null)}
       onContextMenu={(e) => {
-        if ((e.target as HTMLElement).closest("section,a,button")) return;
+        if ((e.target as HTMLElement).closest("section,a,button,dialog"))
+          return;
         e.preventDefault();
         setMenu({
           left: Math.max(0, Math.min(innerWidth - 212, e.clientX)),
-          top: Math.max(0, Math.min(innerHeight - 260, e.clientY)),
+          top: Math.max(0, Math.min(innerHeight - 350, e.clientY)),
         });
       }}
     >
       <Wallpaper night={night} />
+      {pet && <WangWang />}
+      {power && <Power cancel={cancel} />}
+      {message && (
+        <Messenger open={() => show("My Profile")} dismiss={dismiss} />
+      )}
       <nav aria-label="Desktop">{shortcuts.map(shortcut)}</nav>
       <main>
         {ordered.map(({ app, hidden, x, y }) => (
@@ -155,7 +180,7 @@ function Desktop() {
             <div className="pane">
               <Apps
                 app={app}
-                show={show}
+
                 close={() => send({ app, type: "close" })}
               />
             </div>
@@ -179,7 +204,11 @@ function Desktop() {
           {override !== null && (
             <button onClick={() => setOverride(null)}>Follow local time</button>
           )}
+          <button onClick={() => toggle(!pet)}>
+            {pet ? "Hide" : "Show"} Wang Wang
+          </button>
           <a href="./login/">Log off →</a>
+          <button onClick={() => turnOff(true)}>⏻ Turn off computer…</button>
         </aside>
       )}
       <footer>
@@ -207,6 +236,13 @@ function Desktop() {
             <span>{app}</span>
           </button>
         ))}
+        <button
+          className="tray"
+          aria-label="Messenger"
+          onClick={() => notify(!message)}
+        >
+          ✉
+        </button>
         <time>
           {now.toLocaleTimeString("en-US", {
             hour: "numeric",

@@ -1,0 +1,265 @@
+.desktop .messenger {
+  position: absolute;
+  z-index: 8;
+  bottom: calc(var(--bar) + 12px);
+  right: 12px;
+  width: min(326px, 100% - 24px);
+  color: #10375b;
+  background: linear-gradient(#e1f3ff, #fff 65%, #cce6ff);
+  border: 1px solid white;
+  outline: 1px solid #173b65;
+  box-shadow: 0 5px 18px #08143288;
+  border-radius: 9px;
+  overflow: hidden;
+  animation: notify 0.32s ease-out;
+}
+@keyframes notify {
+  from {
+    transform: translateY(100%);
+    opacity: 0.1;
+  }
+}
+.caption {
+  padding: 4px 6px 4px 11px;
+  background: linear-gradient(#c6eaff, #9ed1f4 49%, #77b7ed 50%, #addafd);
+  text-shadow: 0 1px white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 13px;
+}
+.caption button {
+  background: linear-gradient(#ffa883, #be331b 55%, #e67641);
+  border: 1px solid #9e331e;
+  color: white;
+  font-size: 18px;
+  width: 28px;
+  line-height: 20px;
+  border-radius: 4px;
+}
+.messenger .identity {
+  background: none;
+  border: 0;
+  padding: 12px 14px 0;
+  gap: 13px;
+  font-size: 13px;
+}
+.messenger h1 {
+  font-size: 22px;
+  margin: 0 0 3px;
+}
+.messenger .avatar {
+  width: 64px;
+}
+.messenger p {
+  font:
+    14px/1.45 "Segoe UI",
+    sans-serif;
+  margin: 10px 15px;
+}
+.messenger .actions {
+  padding: 9px 12px;
+}
+.messenger .actions button {
+  border-color: #2981b8;
+  box-shadow: inset 0 0 3px #47bdff;
+}
+footer .tray {
+  margin-left: auto;
+  font-size: 21px;
+  border: none;
+  background: none;
+  padding: 0 5px;
+}
+.tray + time {
+  margin-left: 6px;
+}
+.profile {
+  font-size: 13px;
+}
+.profile small {
+  float: right;
+  color: #436180;
+  font-size: 12px;
+}
+.profile h2 {
+  font-size: 17px;
+  border-bottom: 1px solid #c1d5e7;
+}
+.profile p {
+  margin: 9px 0;
+}
+section .identity .avatar {
+  width: 90px;
+}
+section .identity {
+  padding: 12px 16px;
+}
+section[aria-label="Paint"] {
+  --h: min(395px, 100%);
+}
+.paint {
+  background: #c7d8ea;
+}
+.paint canvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+.paint button:disabled {
+  opacity: 0.5;
+}
+.colors {
+  display: flex;
+  gap: 4px;
+  padding: 9px;
+}
+.colors button {
+  flex: 1;
+  height: 25px;
+  border: 2px inset #aaa;
+}
+.colors [aria-pressed="true"] {
+  outline: 2px solid #131e3e;
+}
+.power {
+  padding: 18px;
+  background: #e4f3ff;
+  border: 5px solid #9cc4e6;
+  box-shadow: 0 5px 25px #091b36aa;
+  border-radius: 8px;
+  text-align: right;
+  color: #13436e;
+}
+.power h2 {
+  text-align: left;
+}
+.power .actions {
+  margin: 15px auto;
+  padding: 12px 0 0;
+  flex-wrap: wrap;
+}
+dialog::backdrop {
+  background: #08163085;
+}
+.out {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+}
+.out > * {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: white;
+  font:
+    22px "Segoe UI",
+    sans-serif;
+}
+.out div {
+  background: radial-gradient(ellipse at bottom, #3cacc8, #173679);
+  animation: crt 1.95s both;
+}
+@keyframes crt {
+  60% {
+    transform: scaleY(1);
+  }
+  78% {
+    transform: scaleY(0.006);
+    filter: brightness(3);
+  }
+  89%,
+  100% {
+    transform: scale(0, 0.003);
+  }
+}
+@media (max-width: 700px) {
+  .desktop .messenger {
+    bottom: calc(var(--bar) + 5px);
+  }
+  .tray + time {
+    margin: 0;
+  }
+  .desktop footer {
+    overflow-x: auto;
+  }
+  .desktop .task {
+    flex-shrink: 0;
+  }
+  .profile small {
+    float: none;
+    display: block;
+  }
+  .desktop .scene {
+    background-position: 46% center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop .messenger,
+  .out div {
+    animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .desktop .scene {
+    background-position: 62% center;
+  }
+  .desktop .messenger {
+    right: 50%;
+    transform: translateX(50%);
+    animation: none;
+  }
+  .desktop .pet {
+    bottom: calc(var(--bar) + 10px);
+  }
+  .desktop:has(.messenger) .pet {
+    bottom: calc(var(--bar) + 204px);
+  }
+  .desktop .messenger p {
+    font-size: 13px;
+  }
+}
+@media (min-width: 701px) and (max-width: 975px) {
+  .desktop .pet {
+    left: 30%;
+  }
+  .desktop .pet.away {
+    left: 17%;
+  }
+}
+@media (max-height: 480px) and (max-width: 700px) {
+  .desktop nav {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .desktop main {
+    top: 65px;
+  }
+  .desktop .messenger {
+    right: 6px;
+    transform: none;
+  }
+  .desktop:has(.messenger) .pet {
+    left: 10%;
+    bottom: 65px;
+  }
+}
+@media (max-width: 370px) {
+  .desktop .task {
+    padding: 0 2px;
+  }
+  .desktop .identity {
+    padding: 10px;
+  }
+  .desktop .actions > * {
+    padding: 6px 8px;
+  }
+}
