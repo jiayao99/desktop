@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Icon } from "./Icon";
 import type { App } from "./manager";
 import { repository, links, email, deleted } from "./content";
@@ -74,24 +74,7 @@ export function Apps({ app, close }: { app: App; close: () => void }) {
         </Suspense>
       );
     case "About This PC":
-      return (
-        <article>
-          <h2>For my seven-year-old self</h2>
-          <p>
-            Our family computer sat in the living room. I’d open Internet
-            Explorer with no particular destination in mind. Sometimes I’d end
-            up playing Ballance. Sometimes I’d just poke around the menus.
-          </p>
-          <p>
-            Somewhere along the way I became a software engineer. I built this
-            desktop to bring back a little of that feeling, down to the glass
-            windows and the messenger popping up in the corner.
-          </p>
-          <a href={repository} target="_blank" rel="noreferrer">
-            View this desktop’s source code ↗
-          </a>
-        </article>
-      );
+      return <SystemInfo />;
     case "Resume.pdf":
       return (
         <article>
@@ -120,4 +103,41 @@ export function Apps({ app, close }: { app: App; close: () => void }) {
         </>
       );
   }
+}
+function SystemInfo() {
+  const [checks, run] = useState(0);
+  const results = [
+    "",
+    "Mouse detected. Dog investigating.",
+    "Keyboard test passed. No crumbs detected.",
+    "Recycle Bin healthy. Résumé count increasing.",
+    "All systems operational. Go play outside.",
+  ];
+  return (
+    <article className="system">
+      <div>
+        <Icon name="About This PC" />
+        <div>
+          <h2>Jiayao’s PC</h2>Home Edition · Service Pack 1
+        </div>
+      </div>
+      <dl>
+        <dt>Registered to</dt>
+        <dd>Jiayao Li</dd>
+        <dt>Processor</dt>
+        <dd>Dual Core · Work / Play</dd>
+        <dt>Memory</dt>
+        <dd>Enough for one more tab</dd>
+        <dt>Watchdog</dt>
+        <dd>旺旺 · Pomeranian</dd>
+      </dl>
+      <p role="status">{results[checks]}</p>
+      <div className="actions">
+        <button onClick={() => run((checks % 4) + 1)}>Run diagnostics</button>
+        <a href={repository} target="_blank" rel="noreferrer">
+          Source code ↗
+        </a>
+      </div>
+    </article>
+  );
 }

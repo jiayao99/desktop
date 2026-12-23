@@ -23,6 +23,12 @@ try {
     await p.getByText("Log on").click();
     await p.getByText("View Profile").waitFor();
     await p.waitForLoadState("networkidle");
+    const wallpaper = () =>
+      p
+        .locator(".scene")
+        .evaluate((el) => getComputedStyle(el).backgroundImage);
+    const initial = await wallpaper();
+    assert.match(initial, /cabin-(day|night)-/);
     if (process.env.CAPTURE)
       await p.screenshot({ path: "node_modules/" + width + ".png" });
     await p.getByLabel("Pet Wang Wang").click({ trial: true });
@@ -33,6 +39,10 @@ try {
     await p.locator(".happy").waitFor();
     for (const app of ["Paint", "Resume.pdf", "About This PC", "Recycle Bin"]) {
       await p.locator("nav").getByText(app).click();
+      if (app === "About This PC") {
+        await p.getByText("Run diagnostics").click();
+        await p.getByText(/Mouse detected/).waitFor();
+      }
       if (app === "Paint") {
         const c = p.locator("canvas");
         await c.click();
@@ -46,7 +56,19 @@ try {
       await p.locator("footer").getByLabel(app).click();
       await p.getByLabel("Close " + app).click();
     }
+    await p.getByText("Start").click();
+    await p.getByText(/Daylight|Nightfall/).click();
+    assert.notEqual(await wallpaper(), initial);
     if (width === 1280) {
+      await p.clock.install();
+      await p.reload();
+      await p.getByText("View Profile").waitFor();
+      await p.clock.runFor(16600);
+      await p.locator(".pet.nap").waitFor();
+      await p.clock.resume();
+      if (process.env.CAPTURE)
+        await p.screenshot({ path: "node_modules/nap.png" });
+
       await p.getByText("Start").click();
       await p.getByText(/Turn off computer/).click();
       await p.getByText("Shut Down", { exact: true }).click();

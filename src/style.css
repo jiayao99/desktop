@@ -213,11 +213,11 @@ aside > *:hover {
 .scene {
   position: absolute;
   inset: 0;
-  background: #235486 url(/day.png) 50% center/cover;
+  background: #235486 url(./cabin-day.png) 50% center/cover;
   pointer-events: none;
 }
 .scene.night {
-  background-image: url(/dome.png);
+  background-image: url(./cabin-night.png);
 }
 .scene i {
   position: absolute;

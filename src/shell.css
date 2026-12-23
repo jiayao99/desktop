@@ -199,9 +199,6 @@ dialog::backdrop {
     float: none;
     display: block;
   }
-  .desktop .scene {
-    background-position: 46% center;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .desktop .messenger,
@@ -211,7 +208,7 @@ dialog::backdrop {
 }
 @media (max-width: 700px) {
   .desktop .scene {
-    background-position: 62% center;
+    background-position: 35% center;
   }
   .desktop .messenger {
     right: 50%;
@@ -261,5 +258,49 @@ dialog::backdrop {
   }
   .desktop .actions > * {
     padding: 6px 8px;
+  }
+}
+
+.system > div:first-child {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.system svg {
+  width: 62px;
+  height: 62px;
+}
+.system dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 16px;
+  border-block: 1px solid #c2d2e1;
+  padding: 15px 0;
+}
+.system dt {
+  color: #486682;
+}
+.system dd {
+  margin: 0;
+}
+.system p {
+  min-height: 22px;
+  color: #0c5370;
+  font-size: 13px;
+}
+.system .actions {
+  flex-wrap: wrap;
+  padding: 12px 0 0;
+}
+@media (max-width: 380px) {
+  .system {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .system dl {
+    gap: 6px;
+  }
+  .system .actions > * {
+    padding: 6px;
   }
 }
